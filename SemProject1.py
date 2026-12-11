@@ -1,4 +1,4 @@
-#Name:
+#Name: Eden Xie
 #Class: 6th Hour
 #Assignment: Semester Project 1
 
@@ -88,9 +88,9 @@ enemyDict = {
 #assume the hero goes first).
 hero=random.randint(1,20)+partyDict["Gale"]["Init"]
 enemy=random.randint(1,20)+enemyDict["Dragon"]["Init"]
-hero_first=False
-print("Hero roll  is "f"{hero}")
-print("Enemy roll  is "f"{enemy}")
+print(f"Hero roll  is {hero}")
+print(f"Enemy roll  is {enemy}")
+hero_first=hero>=enemy
 # 2. Rolling to attack. This is determined by rolling a 20-sided die (d20) and adding their
 # attack modifier. The attack hits if it matches or is higher than the target's Armor Class (AC).
 # If the d20 rolled to attack is an unmodified ("natural") 20, the attack automatically hits and
@@ -100,67 +100,40 @@ print("Enemy roll  is "f"{enemy}")
 # 3. If the attack hits, roll damage and subtract it from the target's hit points.
 
 # 4. The second in initiative rolls to attack (and rolls damage) afterwards.
-
-# 5. Repeat steps 2-5 until one of the characters is dead.
-if hero>enemy:
-    ATK20=random.randint(1,20)
-    print("Hero rolled "f"{ATK20} damage!")
-    hero_first=True
-    if ATK20==20:
-        print("CRITICAL! Enemy health is "f"{enemyDict["Dragon"]["HP"]-(partyDict["Gale"]["Damage"]+partyDict["Gale"]["AtkMod"])*2}")
-    elif ATK20==1:
-        print("Hero Critical Missed")
-    elif ATK20+partyDict["Gale"]["AtkMod"]>enemyDict["Dragon"]["AC"]:
-        print("Enemy health is "f"{enemyDict["Dragon"]["HP"]-(partyDict["Gale"]["Damage"]+partyDict["Gale"]["AtkMod"])}")
-    else:
-        print("Hero missed!")
-if enemy>hero:
-    d20=random.randint(1,20)
-    if d20==20:
-        print("CRITICAL! Hero health is "f"{partyDict["Gale"]["HP"]-(enemyDict["Dragon"]["Damage"]+enemyDict["Dragon"]["AtkMod"])*2}")
-    elif d20==1:
-        print("Enemy Attack Missed")
-    elif d20+enemyDict["Dragon"]["AtkMod"]>partyDict["Gale"]["AC"]:
-        print("Enemy rolled "f"{d20} damage! Hero health is "f"{partyDict["Gale"]["HP"]-(enemyDict["Dragon"]["Damage"]+enemyDict["Dragon"]["AtkMod"])}")
-    else:
-        print("Hero missed!")
-else:
-    Atk20 = random.randint(1, 20)
-    hero_first=True
-    if Atk20==20:
-        print("CRITICAL! Enemy Health is "f"{enemyDict["Dragon"]["HP"]-(partyDict["Gale"]["Damage"]+partyDict["Gale"]["AtkMod"])*2}")
-    elif Atk20==1:
-        print("Hero critical missed")
-    elif Atk20+partyDict["Gale"]["AtkMod"]>enemyDict["Dragon"]["AC"]:
-        print("Hero rolled "f"{Atk20} damage! Enemy health is "f"{enemyDict["Dragon"]["HP"]-(partyDict["Gale"]["Damage"]+partyDict["Gale"]["AtkMod"])}")
-    elif (Atk20+enemyDict["Dragon"]["AtkMod"]) < partyDict["Gale"]["AC"]:
-        print("Hero missed!")
-
 while partyDict["Gale"]["HP"]>0 and enemyDict["Dragon"]["HP"]>0:
     if hero_first:
-        atk20 = random.randint(1, 20)
-        hero_first= not hero_first
-        if atk20 == 20:
-            print("CRITICAL! Hero health is "f"{partyDict["Gale"]["HP"]-(atk20+enemyDict["Dragon"]["AtkMod"])* 2}")
-        elif atk20 == 1:
-            print("Enemy Critical Missed")
-        elif atk20 + enemyDict["Dragon"]["AtkMod"] > partyDict["Gale"]["AC"]:
-            print("Enemy rolled "f"{atk20} damage! Hero health is "f"{partyDict["Gale"]["HP"]-(atk20+enemyDict["Dragon"]["AtkMod"])}")
-        elif atk20 + enemyDict["Dragon"]["AtkMod"] < partyDict["Gale"]["AC"]:
-            print("Enemy couldn't pierce through the heroes armor!")
+        d20=random.randint(1,20)
+        dmg=random.randint(1,10)+random.randint(1,10)
+        print(f"Hero rolled {d20} damage!")
+        if d20==20:
+            enemyDict["Dragon"]["HP"]-=dmg*2
+            print(f"CRITICAL! Enemy health is {enemyDict["Dragon"]["HP"]}")
+        elif d20==1:
+            print("Hero Critical Missed!")
+        elif d20+partyDict["Gale"]["AtkMod"]>=enemyDict["Dragon"]["AC"]:
+            enemyDict["Dragon"]["HP"]-=dmg
+            print(f"Hit! Enemy health is {enemyDict["Dragon"]["HP"]}")
+        else:
+            print("Hero Missed!")
+
+        hero_first=False
     else:
-        ATK20 = random.randint(1, 20)
-        print("Hero rolled "f"{ATK20} damage!")
-        hero_first = True
-        if ATK20 == 20:
-            print("CRITICAL! Enemy Health is "f"{enemyDict["Dragon"]["HP"]-(ATK20+partyDict["Gale"]["AtkMod"])*2}")
-        elif ATK20 == 1:
-            print("Hero Critical missed")
-        elif ATK20 + partyDict["Gale"]["AtkMod"] > enemyDict["Dragon"]["AC"]:
-            print("Enemy health is "f"{enemyDict["Dragon"]["HP"]-(ATK20+partyDict["Gale"]["AtkMod"])}")
-        elif ATK20 + enemyDict["Dragon"]["AtkMod"] < partyDict["Gale"]["AC"]:
-            print("Hero couldn't pierce through the enemies armor!")
-    if partyDict["Gale"]["HP"] <= 0 < enemyDict["Dragon"]["HP"]:
-        print("Enemy Won!")
-    if enemyDict["Dragon"]["HP"] <= 0 < partyDict["Gale"]["HP"]:
-        print("Hero Won!")
+        d20 = random.randint(1, 20)
+        dmg = random.randint(1, 10) + random.randint(1, 10) + random.randint(1,8) + 4
+        print(f"Enemy rolled {d20} damage!")
+        if d20 == 20:
+            partyDict["Gale"]["HP"]-=dmg * 2
+            print(f"CRITICAL! Hero health is {partyDict["Gale"]["HP"]}")
+        elif d20 == 1:
+            print("Enemy Critical Missed!")
+        elif d20 + enemyDict["Dragon"]["AtkMod"] >= partyDict["Gale"]["AC"]:
+            partyDict["Gale"]["HP"]-=dmg
+            print(f"Hit! Hero health is {partyDict["Gale"]["HP"]}")
+        else:
+            print("Enemy Missed!")
+
+        hero_first=True
+if partyDict["Gale"]["HP"]>0:
+    print("Hero Wins!")
+else:
+    print("Enemy Wins!")
